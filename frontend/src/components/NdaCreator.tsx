@@ -11,24 +11,16 @@ import { loadNdaDraft, saveNdaDraft } from "@/lib/storage";
 import { validateNdaForm } from "@/lib/validation";
 
 export function NdaCreator() {
-  const [data, setData] = useState<NdaFormData>(() => createDefaultNdaData());
+  const [data, setData] = useState<NdaFormData>(
+    () => loadNdaDraft() ?? createDefaultNdaData(),
+  );
   const [errors, setErrors] = useState<NdaValidationErrors>({});
-  const [hydrated, setHydrated] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
 
   useEffect(() => {
-    const draft = loadNdaDraft();
-    if (draft) {
-      setData(draft);
-    }
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
     saveNdaDraft(data);
-  }, [data, hydrated]);
+  }, [data]);
 
   const model = useMemo(() => buildNdaDocument(data), [data]);
 

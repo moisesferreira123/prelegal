@@ -4,7 +4,9 @@ import { createDefaultNdaData } from "@/lib/nda-defaults";
 
 const mocks = vi.hoisted(() => {
   const download = vi.fn().mockResolvedValue(undefined);
-  const createPdf = vi.fn(() => ({ download }));
+  const createPdf = vi.fn<(...args: unknown[]) => { download: typeof download }>(
+    () => ({ download }),
+  );
   const addVirtualFileSystem = vi.fn();
   const addFonts = vi.fn();
   return { download, createPdf, addVirtualFileSystem, addFonts };
@@ -38,6 +40,7 @@ describe("downloadNdaPdf", () => {
     const definition = mocks.createPdf.mock.calls[0][0] as {
       content: unknown;
     };
+    expect(definition).toBeDefined();
     expect(JSON.stringify(definition.content)).toContain(
       "Mutual Non-Disclosure Agreement",
     );

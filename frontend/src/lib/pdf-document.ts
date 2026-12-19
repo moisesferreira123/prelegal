@@ -7,10 +7,6 @@ import type { NdaDocumentModel, NdaPartyDocument } from "@/lib/nda-types";
 
 const PAGE_MARGINS = [56, 64, 56, 72] as const;
 
-function label(text: string): Content {
-  return { text, style: "label" };
-}
-
 function optionLine(checked: boolean, text: string): Content {
   return {
     text: `${checked ? "[x]" : "[ ]"} ${text}`,

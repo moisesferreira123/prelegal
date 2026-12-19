@@ -68,7 +68,9 @@ describe("buildPdfDocDefinition", () => {
 
   it("renders a party table with both parties' data", () => {
     const definition = definitionFor();
-    const content = definition.content as Array<Record<string, unknown>>;
+    const content = definition.content as unknown as Array<
+      Record<string, unknown>
+    >;
     const tableNode = content.find((node) => "table" in node);
     expect(tableNode).toBeDefined();
     const body = (tableNode?.table as { body: unknown[][] }).body;
@@ -93,7 +95,9 @@ describe("buildPdfDocDefinition", () => {
   });
 
   it("starts the standard terms on a new page", () => {
-    const content = definitionFor().content as Array<Record<string, unknown>>;
+    const content = definitionFor().content as unknown as Array<
+      Record<string, unknown>
+    >;
     const standardTermsHeading = content.find(
       (node) => node.pageBreak === "before",
     );
