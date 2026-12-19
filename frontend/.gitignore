@@ -1,3 +1,5 @@
+# Root .gitignore ignores Python `lib/`; Next source lives in src/lib.
+!src/lib/
 node_modules/
 .next/
 out/
